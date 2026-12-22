@@ -1,0 +1,98 @@
+body {
+    background-color: lightskyblue;
+}
+h1{
+    color: darkred;
+    border-top-style:dotted ;
+    border-bottom-style:dotted ;
+
+}
+.red-input{
+    background-color: red;
+    color: white;
+    border: 2px black;
+    border-radius: 6px;
+    padding: 10px;
+    width: 160px;
+    height: 40px;
+    font-size: 18px;
+}
+.bottom-inputs {
+    display: flex;
+    gap: 320px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+.shot-container {
+
+    display: flex;
+
+    gap: 50px;
+
+    margin-top: 20px;
+
+}
+
+
+
+.possession-box,
+.dribble-box,
+.court-box {
+
+    border: 2px solid black;
+
+    padding: 20px;
+
+    width: 400px;
+
+}
+
+
+
+.possession-box {
+
+    height: 400px;
+
+}
+
+
+
+.dribble-box {
+
+    text-align: center;
+
+}
+
+
+
+.dribble-box button {
+
+    font-size: 40px;
+
+    cursor: pointer;
+
+}
+
+
+
+.court-box img {
+
+    width: 250px;
+
+    cursor: crosshair;
+
+}
+.calculate-button {
+    background-color: green;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NBA Shot Quality Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>NBA Shot Quality Calculator</h1>
+<form method="POST" action="/calculate">
+
+<p></p>
+<hr>
+First, name a current NBA player:
+
+
+<label for="player">Player</label>
+
+<input
+    list="players"
+    id="player"
+    name="player"
+>
+
+<datalist id="players">
+
+    {% for player in players %}
+
+        <option value="{{ player['full_name'] }}">
+
+    {% endfor %}
+
+</datalist>
+<hr>
+<h2></h2>
+<h2>Shot Information</h2>
+
+<div class="shot-container">
+
+
+    <div class="possession-box">
+
+        <h3>Player Possession Type</h3>
+
+        <input type="radio" id="cut" name="possession" value="Cut">
+        <label for="cut">Cut</label><br>
+
+        <input type="radio" id="handoff" name="possession" value="Handoff">
+        <label for="handoff">Handoff</label><br>
+
+        <input type="radio" id="isolation" name="possession" value="Isolation">
+        <label for="isolation">Isolation</label><br>
+
+        <input type="radio" id="misc" name="possession" value="Misc">
+        <label for="misc">Misc</label><br>
+
+        <input type="radio" id="off_screen" name="possession" value="OffScreen">
+        <label for="off_screen">Off Screen</label><br>
+
+        <input type="radio" id="post_up" name="possession" value="Postup">
+        <label for="post_up">Post Up</label><br>
+
+        <input type="radio" id="pr_ball_handler" name="possession" value="PRBallHandler">
+        <label for="pr_ball_handler">Pick & Roll Ball Handler</label><br>
+
+        <input type="radio" id="pr_roll_man" name="possession" value="PRRollman">
+        <label for="pr_roll_man">Pick & Roll Roll Man</label><br>
+
+        <input type="radio" id="putbacks" name="possession" value="OffRebound">
+        <label for="putbacks">Putback</label><br>
+
+        <input type="radio" id="spot_up" name="possession" value="Spotup">
+        <label for="spot_up">Spot Up</label><br>
+
+        <input type="radio" id="transition" name="possession" value="Transition">
+        <label for="transition">Transition</label>
+
+    </div>
+
+
+
+
+    <div class="dribble-box">
+
+        <h3>Dribble Count</h3>
+
+        <button type="button" onclick="addDribble()">
+            🏀
+        </button>
+
+        <p>
+            Dribbles:
+            <span id="dribbleCount">0</span>
+        </p>
+
+        <button type="button" onclick="resetDribbles()">
+            Reset
+        </button>
+        <input
+        type="hidden"
+        id="dribble_input"
+        name="dribbles"
+        value="0"
+        >
+
+    </div>
+
+
+
+
+    <div class="court-box">
+
+        <h3>Shot Location</h3>
+
+        <img
+            src="{{ url_for('static', filename='court.png') }}"
+            id="court"
+            onclick="selectCourtSpot(event)"
+        >
+
+        <p>
+            Location:
+            <span id="location">None</span>
+        </p>
+        <input type="hidden" id="location_input" name="location" value="">
+    </div>
+
+
+</div>
+
+
+<script>
+
+let dribbles = 0;
+
+
+function addDribble(){
+
+    dribbles++;
+    document.getElementById("dribbleCount").textContent = dribbles;
+    document.getElementById("dribble_input").value = dribbles;
+
+}
+
+
+function resetDribbles(){
+
+    dribbles = 0;
+    document.getElementById("dribble_input").value = 0;
+    document.getElementById("dribbleCount").textContent = dribbles;
+
+}
+
+
+function selectCourtSpot(event) {
+
+    let x = event.offsetX;
+    let y = event.offsetY;
+        document.getElementById("location").textContent =
+        "X: " + x + " Y: " + y;
+
+    let location;
+    if (x >= 90 && x <= 117 && y >= 65 && y <= 85 ) {
+        location = "Restricted Area";
+    }
+    else if (x <= 147 &&  y >= 55 && y <= 95) {
+        location = "In The Paint (Non-RA)";
+    }
+    else if (x >= 70 && x<=120 && y >= 134 && y <= 144) {
+        location = "Left Corner 3";
+    }
+    else if (x >= 100 && x<=140 && y >= 19 && y <= 25) {
+        location = "Right Corner 3";
+    }
+    else if (x >= 180 ) {
+        location = "Above the Break 3";
+    }
+    else if(x>=170 && (y<=40 || y>=100)){
+        location = "Above the Break 3";
+    }
+    else if(x>=160 && (y<=35 || y>=112)){
+        location = "Above the Break 3";
+    }
+    else if(x>=148 && (y<=27 || y>=120)){
+        location = "Above the Break 3";
+    }
+    else if(x>=140 && (y<=27 || y>=127)){
+        location = "Above the Break 3";
+    }
+    else if(x>=130 && (y>=130)){
+        location = "Above the Break 3";
+    }
+    else if(x>=120 && (y>=134)){
+        location = "Above the Break 3";
+    }
+
+    else {
+        location = "Mid-Range";
+    }
+
+     document.getElementById("location").textContent =
+       "Selected"
+    document.getElementById("location_input").value = location;
+
+}
+
+</script>
+
+
+<hr>
+<h3>Name a type of shot:</h3>
+<select name="action">
+    {% for action in actions %}
+        <option value="{{ action }}">{{ action }}</option>
+    {% endfor %}
+</select>
+<div class="bottom-inputs">
+
+    <div class="input-group">
+        <h4>Enter an amount of time on the shot clock:</h4>
+
+        <input
+            type="number"
+            id="shot_clock"
+            name="shot_clock"
+            min="0"
+            max="24"
+            class="red-input"
+        >
+    </div>
+
+    <div class="input-group">
+        <h4>Defender Distance (Feet)</h4>
+
+        <input
+            type="range"
+            id="defender_distance"
+            name="defender_distance"
+            min="0"
+            max="11"
+            value="4"
+             oninput="distanceValue.textContent = this.value == 11 ? 'Open' : this.value"
+        >
+
+        <span id="distanceValue">4</span>
+    </div>
+
+    <div class="input-group calculate-group">
+
+        <h4>&nbsp;</h4>
+
+        <button type="submit" class="calculate-button">
+            Calculate Shot Quality
+        </button>
+
+    </div>
+
+</div>
+
+{% if shot_rating is defined %}
+
+    <h2>Shot Quality Score: {{ shot_rating }}/10</h2>
+    <h3>{{ description }}</h3>
+
+{% endif %}
+
+
+</form>
+
+</body>
+</html>
+
